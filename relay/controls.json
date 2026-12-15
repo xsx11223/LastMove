@@ -1,0 +1,114 @@
+{
+  "all": {
+    "n": 3393,
+    "half_fits": 2553,
+    "direct": {
+      "median_sway_mm": 263.9587,
+      "median_gain_vs_control_mm": 46.2664,
+      "better": 3391,
+      "worse": 0,
+      "within": 2
+    },
+    "plain": {
+      "median_sway_mm": 237.5068,
+      "median_gain_vs_control_mm": 1.3115,
+      "better": 2622,
+      "worse": 19,
+      "within": 752,
+      "over": 0,
+      "median_travel_mm": 127.2666
+    },
+    "clip": {
+      "median_sway_mm": 211.2803,
+      "median_gain_vs_control_mm": 0.7674,
+      "better": 2055,
+      "worse": 19,
+      "within": 1319,
+      "over": 0,
+      "median_travel_mm": 175.975
+    },
+    "local": {
+      "median_sway_mm": 208.5707,
+      "median_gain_vs_control_mm": 0.6165,
+      "better": 1855,
+      "worse": 94,
+      "within": 1444,
+      "over": 0,
+      "median_travel_mm": 177.5288
+    },
+    "relay": {
+      "median_sway_mm": 207.5464,
+      "median_gain_vs_control_mm": 0.0,
+      "better": 0,
+      "worse": 0,
+      "within": 3393,
+      "over": 0,
+      "median_travel_mm": 181.5501
+    },
+    "full": {
+      "median_sway_mm": 207.5464,
+      "median_gain_vs_control_mm": 0.0,
+      "better": 3,
+      "worse": 220,
+      "within": 3170,
+      "over": 0,
+      "median_travel_mm": 179.2
+    }
+  },
+  "tonne": {
+    "n": 749,
+    "half_fits": 531,
+    "direct": {
+      "median_sway_mm": 283.7675,
+      "median_gain_vs_control_mm": 53.3938,
+      "better": 748,
+      "worse": 0,
+      "within": 1
+    },
+    "plain": {
+      "median_sway_mm": 257.0506,
+      "median_gain_vs_control_mm": 1.6317,
+      "better": 602,
+      "worse": 4,
+      "within": 143,
+      "over": 0,
+      "median_travel_mm": 130.0
+    },
+    "clip": {
+      "median_sway_mm": 231.1214,
+      "median_gain_vs_control_mm": 0.7468,
+      "better": 441,
+      "worse": 4,
+      "within": 304,
+      "over": 0,
+      "median_travel_mm": 203.0
+    },
+    "local": {
+      "median_sway_mm": 230.8518,
+      "median_gain_vs_control_mm": 0.6096,
+      "better": 403,
+      "worse": 17,
+      "within": 329,
+      "over": 0,
+      "median_travel_mm": 204.0
+    },
+    "relay": {
+      "median_sway_mm": 229.3571,
+      "median_gain_vs_control_mm": 0.0,
+      "better": 0,
+      "worse": 0,
+      "within": 749,
+      "over": 0,
+      "median_travel_mm": 208.0
+    },
+    "full": {
+      "median_sway_mm": 229.191,
+      "median_gain_vs_control_mm": 0.0,
+      "better": 0,
+      "worse": 55,
+      "within": 694,
+      "over": 0,
+      "median_travel_mm": 206.0407
+    }
+  }
+}

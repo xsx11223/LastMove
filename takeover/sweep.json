@@ -1,0 +1,56 @@
+{
+ "inputSHA256": "fe4386b821941a896cadbff395eacbe7f902b22231754988797c4254a8eb273a",
+ "rows": 31303,
+ "codes": {
+  "1": 16,
+  "5": 7196,
+  "6": 8756,
+  "2": 4662,
+  "0": 10115,
+  "8": 38,
+  "7": 520
+ },
+ "paired": 9376,
+ "medianEstimatedGainMm": 2.602,
+ "medianExtraTravelMm": 5.724,
+ "nonlinearEveryTenth": {
+  "paired": 938,
+  "gainMedianMm": 2.707,
+  "lossOverHalfMm": 0,
+  "overBudgetLines": []
+ },
+ "outsideDesignEveryTenth": {
+  "paired": 938,
+  "gainMedianMm": 2.537,
+  "lossOverHalfMm": 41,
+  "overBudgetLines": [
+   3033,
+   3337,
+   3510,
+   3535,
+   3719,
+   4958,
+   6974,
+   8239,
+   8272,
+   9432,
+   9605,
+   10306,
+   11559,
+   20271,
+   20728,
+   21259,
+   26897,
+   28180,
+   28772,
+   28791,
+   28890,
+   29201,
+   30306,
+   30881,
+   30955,
+   30978,
+   31031
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "reset": {
+    "n": 58,
+    "over": 0,
+    "early": 0,
+    "escalated": 0
+  },
+  "fixed": {
+    "n": 58,
+    "over": 31,
+    "early": 0,
+    "escalated": 34
+  },
+  "veto": {
+    "n": 58,
+    "over": 0,
+    "early": 47,
+    "escalated": 0
+  },
+  "trials": 179,
+  "cross": 132,
+  "rechecked": 130,
+  "maxDecisionMs": 36.34104,
+  "maxWakeMs": 5.069366,
+  "latches": {
+    "0": 143,
+    "1": 35,
+    "2": 1
+  },
+  "modes": {
+    "1": 70,
+    "2": 58,
+    "0": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1
+  }
+}

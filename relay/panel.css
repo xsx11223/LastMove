@@ -1,0 +1,55 @@
+#relay{max-width:1460px;padding-block:24px 40px}
+#relay button{text-decoration:none}#relay .labhead{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:19px}
+.labhead h1{font-size:clamp(23px,2.2vw,34px);font-weight:650;letter-spacing:-.045em;line-height:1.2}
+.labhead p{margin-top:5px;max-width:62vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.pickline{display:flex;gap:5px;align-items:center;white-space:nowrap}
+.pickline input{max-width:91px;font:600 16px var(--mono);padding:9px;text-align:center}
+.pickline label{font-size:13px;color:#466067;margin-right:4px}
+.tabs5{display:flex;gap:8px;overflow:auto;padding:3px 2px 12px}
+.tabs5 button{border:1px solid #cbd6d4;border-radius:7px;background:#ffffff92;color:#385359;padding:9px 14px;white-space:nowrap;font-size:13px}
+.tabs5 button[aria-pressed=true]{background:#14373a;border-color:#14373a;color:white}
+#relay .pair{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(350px,1fr);border-radius:13px;box-shadow:0 5px 14px #132f3010;background:#fff;overflow:hidden}
+#relay .display{background:#0b222a;color:#f4f9f6;display:flex;flex-direction:column;min-width:0}
+#relay .sheet{padding:22px 25px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0}
+#relay .eyeline{font:600 12px var(--mono);letter-spacing:.085em;color:#99c1c6}
+#relay .sheet .eyeline{color:var(--green)}
+#relay .inner{padding:20px 24px 0}
+#relay .display h2{font-size:clamp(21px,1.9vw,30px);margin:8px 0 2px;letter-spacing:-.034em;font-weight:570;line-height:1.25}
+#relay .display p{color:#bbced1;font-size:13px}
+#relay .display .lamp{display:inline-block;width:8px;height:8px;background:#63efc6;border-radius:50%;margin-right:6px}
+#graph{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:218px;padding:8px 0}#graph svg{display:block;width:100%;overflow:visible}
+#graph .missing{padding:20px 25px;font-size:17px;color:#e7b989}
+#relay .play5{display:flex;align-items:center;gap:13px;padding:12px 22px 18px;border-top:1px solid #28434c;font:13px var(--mono)}
+.play5 button{color:#8bf1cd;min-width:72px;padding:6px 0;text-align:left}
+.play5 input,#relay input[type=range]{flex:1;padding:0;background:none;min-width:0;accent-color:#8bf1cd}
+#relay .track5{margin:3px 0 1px;display:flex;gap:16px}
+.track5 div{flex:1;border-bottom:1px solid #dfe9e6;padding:0 0 10px}
+.track5 span{color:var(--dim);font-size:13px}
+.track5 strong{display:block;font:600 clamp(22px,2.1vw,31px) var(--mono);letter-spacing:-.055em}
+.track5 em{font-size:15px;letter-spacing:0;font-style:normal}
+#relay .switcher{padding:3px;display:flex;border-radius:6px;background:#e8efed;gap:2px}
+.switcher button{width:50%;padding:8px 3px;border-radius:5px;font-size:13px;line-height:1.2}
+.switcher button[aria-pressed=true]{color:white;background:#0a7061}
+#relay .slider label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:550}
+.slider output{font:600 14px var(--mono);color:#086e61}
+#relay .slider input[type=range]{width:100%;accent-color:var(--green);height:13px;display:block;margin:7px 0 0}
+#relay .r5row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#relay .r5row button{font-size:13px}
+#relay .strip5{margin-top:16px;border:1px solid #d5dfdd;background:white;border-radius:10px;overflow:hidden}
+#relay .strip5 .r5row{padding:15px 20px}
+#relay .r5table{overflow:auto}
+.r5table table{width:100%;white-space:nowrap;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.r5table td,.r5table th{padding:10px 18px;text-align:right;border-top:1px solid #e5ecea}
+.r5table th{font-size:12px;color:var(--dim);font-weight:550;background:#f6f9f8}
+.r5table td{font:14px var(--mono)}
+.r5table th:first-child,.r5table td:first-child{text-align:left;font-family:inherit;font-weight:600}
+.r5table .good{color:#056456;background:#e8f7f1}
+.r5table .fail{color:#a93e14}#relay .low{padding:13px 2px;font-size:12px}
+#relay .foot5{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0}
+#relay .foot5 p{max-width:760px;font-size:13px}
+#relay .actions{flex-wrap:wrap}
+#modalBody .r5table{overflow:auto;max-height:47vh}
+.guest5{padding:13px;background:#0b222a;color:#dcfff0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 var(--mono);border-radius:8px;margin-block:12px}
+#relay .display .link{color:#88efd1;font-size:12px}
+@media(max-width:920px){#relay .pair{grid-template-columns:1fr}#relay .sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}.sheet>.r5row,.sheet>.switcher,.sheet>.track5{grid-column:1/-1}#relay .labhead{flex-wrap:wrap}.labhead p{max-width:85vw}#graph{padding:6px 0}}
+@media(max-width:590px){#relay{padding:16px 10px 22px}#relay .inner{padding:14px 14px 0}#relay .play5{padding:9px 12px;gap:7px}#relay .sheet{padding:16px 15px;gap:13px}#relay .slider label{font-size:12px;flex-wrap:wrap;gap:1px}#relay .slider output{font-size:12px}#relay .r5table table{font-size:12px}#graph{min-height:198px}.tabs5 button{padding:8px 10px}#relay .eyeline{font-size:10px}.track5 span{font-size:12px}#relay .switcher button{font-size:12px}#relay .strip5 .r5row{padding:13px}.pickline{flex-wrap:wrap}#relay .display p{font-size:12px}.r5table td,.r5table th{padding:9px 11px}#relay .display h2{margin-top:10px}header .actions{flex-wrap:wrap}}

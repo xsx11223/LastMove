@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Last Move · 落钩复核台</title><style>@@CSS@@</style></head>
+<body>
+<header><div class="wrap band">
+<div class="mark"><i></i><strong>LAST MOVE</strong><span data-l="落钩复核台|Hoist review"></span></div>
+<div class="actions">
+<button id="help" class="dark" data-l="使用说明|Guide"></button><button class="dark" id="lang">English</button>
+<button class="ghost" id="open"><b>＋</b> <span data-l="导入日志|Import log"></span></button>
+<button class="solid" id="out"><span data-l="保存与导出|Save & export"></span> <b>↗</b></button>
+</div></div></header>
+<div class="wrap" id="workspace" hidden>
+<section id="sourcebar" class="band">
+<div class="fileline"><span class="iconfile">CSV</span><div><button id="fileName"></button><p id="subtitle"></p></div></div>
+<div class="actions"><button id="audit"></button><button class="lineBtn" id="config"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5H19M1 15H19M7 2V8M14 12V18"/></svg><span data-l="复核条件|Rules"></span></button></div>
+</section>
+<section id="stats" class="bar" aria-label="Filters"></section>
+<div id="quality" hidden></div>
+<main>
+<aside>
+<div class="aside-top"><div class="band"><h2 data-l="下放片段|Segments"></h2><span class="mono" id="total"></span></div>
+<div class="picks"><select id="cycle"></select><select id="sort"></select></div>
+<div class="picks"><input id="search" type="search" autocomplete="off"><select id="status"></select></div></div>
+<div id="records"></div>
+<div id="pager" class="band"></div>
+</aside>
+<article id="detail"></article>
+</main>
+<footer class="band"><span id="notice"></span><button id="about" class="link"></button></footer>
+</div>
+<div role="status" id="boot" class="wrap">正在本机读取吊车记录… &nbsp; Reading the local recording…</div>
+<dialog id="modal"><div class="band modalhead"><h2 id="modalTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="modalBody"></div><div id="err" role="alert" hidden></div></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" hidden id="file" accept=".csv,.tsv,.txt,.lma"><div id="drop" hidden></div>
+<script>
+"use strict"
+let zh=location.hash!=='#en'
+const publicRuns=@@RUNS@@
+const csv64="@@DATA@@",wasm64="@@WASM@@",archive=@@RECORD@@
+@@MODEL@@
+@@EXPORT@@
+@@APP@@
+</script></body></html>

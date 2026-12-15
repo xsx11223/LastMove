@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Last Move / Guest console</title>
+<style>
+*{box-sizing:border-box}body{background:#06151c;color:#eef4ed;font-family:Segoe UI,Arial,sans-serif;font-size:clamp(14px,1.28vw,22px);margin:0}
+main{max-width:1740px;margin:auto;padding:3vw 4vw}header,.bar{display:flex;justify-content:space-between;align-items:center;gap:1em;flex-wrap:wrap}header{border-bottom:1px solid #335059;padding-bottom:1.5em}b,code,pre,.num,small{font-family:Consolas,monospace;font-weight:500}
+b{font-weight:700;color:#56e9c2}label{cursor:pointer;border:1px solid #3a6064;border-radius:6px;padding:.5em .9em}input{display:none}
+small{font-size:.95em;color:#9bafb6}.bar{margin:1.8em 0 .35em}.status{font-size:2.1em;font-weight:600;letter-spacing:-.045em}
+#info{color:#68f0cd}.stats{margin-top:2em;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1em}.stats div{border-top:2px solid #34525c;padding-top:.9em}
+.num{font-size:clamp(20px,3.8vw,64px);display:block;letter-spacing:-.055em;margin-top:.1em;line-height:1.2}
+pre{color:#dcf1ea;line-height:1.6;font-size:clamp(11px,1.51vw,26px);white-space:pre-wrap;overflow-wrap:anywhere;margin:1em 0}
+#raw{border-top:1px solid #34525c;padding-top:1em;margin-top:2em}
+.warn{color:#ff9867!important}.ok{color:#60eec6}
+@media(max-width:680px){.stats{grid-template-columns:1fr 1fr}.status{font-size:1.4em}.num{font-size:23px}}
+</style></head><body><main>
+<header><b>LAST MOVE　/　GUEST CONSOLE</b><span id="sys">QNX serial reader</span><label id="open">Load audit.txt<input id="file" type="file"></label></header>
+<div class="bar"><span class="status" id="name">Waiting for a guest trace</span><code id="info"></code></div>
+<small id="line">Open a record from relay/boot.py or drop it here. No network required.</small>
+<div class="stats"><div><small>DECISION TIME</small><span class="num" id="decision">—</span></div><div><small>VIRTUAL DRIVE</small><span class="num" id="travel">—</span></div><div><small>ROOM AT HANDOFF</small><span class="num" id="room">—</span></div></div>
+<div id="raw"><div class="bar" style="margin-top:0"><small>SERIAL OUTPUT　/　EVENTS</small><small id="count"></small></div><pre id="events"></pre></div>
+</main><script>
+const $=id=>document.getElementById(id)
+function display(raw,stream=false){
+ let lines=raw.replaceAll('\r','').split('\n')
+ const start=lines.indexOf('LM_BEGIN')
+ if(start>=0)lines=lines.slice(start+1)
+ const sys=lines.find(t=>/^QNX 8\./.test(t))
+ if(!sys){$('name').textContent='Missing QNX 8 trace';return}
+ const runs=lines.filter(t=>t.startsWith('RUN ')).map(s=>s.split(' ')).filter(a=>a.length===38)
+ const events=lines.filter(t=>/^LM_(START|CASE|CACHE|REPLY|DRIVE|RESULT|FINISHED|FAILED) |^LM_(FINISHED|FAILED)$|^SCAN |^DIGEST /.test(t))
+ const idx=events.findLastIndex(t=>t.startsWith('LM_CASE'))
+ const r=runs.at(-1)
+ const active=stream&&idx>=0&&!events.slice(idx).some(t=>t.startsWith('LM_DRIVE'))
+ const done=lines.some(s=>s.startsWith('LM_RESULT'))
+ const cache=events.findLast(t=>t.startsWith('LM_CACHE'))||''
+ $('sys').textContent=sys+'　·　'+(stream?'Live serial feed':'Saved trace')
+ $('count').textContent=runs.length+' trials received'
+ $('events').textContent=events.slice(-6).join('\n')
+ const part=events.slice(idx).find(t=>t.startsWith('LM_DRIVE'))
+ const gap=r&&+r[21]===2
+ const signal=active?cache.split('fault=')[1]:r?['control','freeze','kill','stale reply','invalid reply','dropped update'][+r[4]]:''
+ $('name').textContent=done?'Guest suite complete':active?'Waiting for drive feedback':!r?'Guest started':+r[11]?'Vetoed the wait':gap?'Drive timeout latched':+r[16]===2?'Insufficient room':+r[15]?'Rechecked cached options':'New proposal accepted'
+ $('info').textContent=done?(events.find(t=>t.startsWith('LM_RESULT'))||''):active?signal||'armed':r&&!+r[11]?signal:''
+ $('line').textContent=active?cache:r?'Observation '+r[9]+' → '+r[10]+'　 /　'+(r[6]?'Planner PID '+r[6]:'')+'　 /　Drive PID '+r[7]:'Clock armed'
+ for(const el of ['decision','travel','room']){$(el).textContent='—';$(el).className='num'}
+ if(r&&!active){
+  $('decision').textContent=(+r[26]*1e-6).toFixed(2)+' ms'
+  $('travel').textContent=(+r[32]*1000).toFixed(1)+' mm'
+  $('room').textContent=Math.max(0,300-r[28]*1000).toFixed(1)+' mm'
+  $('travel').className='num '+(+r[32]+ +r[28]>.3000001?'warn':'ok')
+ }
+ if(stream)$('open').style.display='none'
+}
+async function load(file){if(!file||file.size>8e6)return;display(await file.text())}
+$('file').onchange=e=>load(e.target.files[0])
+window.ondragover=e=>e.preventDefault()
+window.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0])}
+</script></body></html>

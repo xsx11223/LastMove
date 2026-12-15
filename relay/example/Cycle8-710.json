@@ -1,0 +1,161 @@
+{
+  "schema": "LastMove/5",
+  "scope": "Model only. No control output.",
+  "name": "Cycle8_export_dataframe.csv",
+  "sha256": "af18584e94b9663b91eaa7221343ec0138edbbe4e6a0a2fc04ff8d4e8ea0cf3c",
+  "columns": {
+    "col": [
+      0,
+      4,
+      12,
+      9,
+      5,
+      13,
+      1,
+      14
+    ],
+    "clock": "date",
+    "x": "m",
+    "y": "m",
+    "z": "m",
+    "dir": "up",
+    "angle": "rad"
+  },
+  "samples": [
+    {
+      "row": 707,
+      "run": 1,
+      "ms": 176250,
+      "x": 23439,
+      "y": 4918,
+      "z": 1029,
+      "b": 0.00676673,
+      "t": -0.0478628,
+      "alarm": 0,
+      "angles": 1,
+      "label": "8",
+      "stamp": "2103-09-05 16:22:05.250000+00:00",
+      "index": 705,
+      "swing": 2.769607255160205,
+      "start": 0
+    },
+    {
+      "row": 708,
+      "run": 1,
+      "ms": 176500,
+      "x": 23439,
+      "y": 4867,
+      "z": 1029,
+      "b": 0.00677537,
+      "t": -0.0478564,
+      "alarm": 0,
+      "angles": 1,
+      "label": "8",
+      "stamp": "2103-09-05 16:22:05.500000+00:00",
+      "index": 706,
+      "swing": 2.769313523573185,
+      "start": 0
+    },
+    {
+      "row": 709,
+      "run": 1,
+      "ms": 176750,
+      "x": 23439,
+      "y": 4822,
+      "z": 1029,
+      "b": 0.00677573,
+      "t": -0.0478564,
+      "alarm": 0,
+      "angles": 1,
+      "label": "8",
+      "stamp": "2103-09-05 16:22:05.750000+00:00",
+      "index": 707,
+      "swing": 2.769316415051681,
+      "start": 0
+    },
+    {
+      "row": 710,
+      "run": 1,
+      "ms": 177000,
+      "x": 23439,
+      "y": 4774,
+      "z": 1029,
+      "b": 0.0881695,
+      "t": 0.0635255,
+      "alarm": 0,
+      "angles": 1,
+      "label": "8",
+      "stamp": "2103-09-05 16:22:06+00:00",
+      "index": 708,
+      "swing": 6.226380070090151,
+      "start": 0
+    }
+  ],
+  "config": {
+    "rail": 300,
+    "load": 900,
+    "L": 3,
+    "a": 0.8,
+    "fixed": true
+  },
+  "units": "mm, ms, rad. L in m, a in m/s2, speeds in m/s. Gap in 50 ms ticks. Positions from the local origin. Add used to late scores.",
+  "codes": [
+    "retime",
+    "direct",
+    "decline",
+    "unknown",
+    "no_cache"
+  ],
+  "model": {
+    "action": 2,
+    "code": 9,
+    "expected": 250,
+    "latest": 359.99995470046997,
+    "veto": false,
+    "need": 190.60000000000002,
+    "oldSpeed": 0.192,
+    "prior": {
+      "travel": 206.39999999999992,
+      "edge": 367.93244250500027,
+      "sway": 161.53244250500038,
+      "seconds": 2.1,
+      "gap": 36,
+      "share": 2,
+      "n": 5
+    },
+    "speed": 0.192,
+    "used": 48,
+    "staleOK": false,
+    "checks": 11,
+    "measured": 48,
+    "elapsed": 250,
+    "stale": {
+      "travel": 206.39999999999992,
+      "edge": 1322.7857836571254,
+      "sway": 1116.3857836571256,
+      "seconds": 2.1,
+      "gap": 36,
+      "share": 2,
+      "n": 5
+    },
+    "chosen": {
+      "travel": 33.6,
+      "edge": 1226.4483020571915,
+      "sway": 1192.8483020571914,
+      "seconds": 0.30000000000000004,
+      "gap": 0,
+      "share": 4,
+      "n": 5
+    },
+    "direct": {
+      "travel": 33.6,
+      "edge": 1226.4483020571915,
+      "sway": 1192.8483020571914,
+      "seconds": 0.30000000000000004,
+      "gap": 0,
+      "share": 4,
+      "n": 5
+    }
+  },
+  "qnxVirtualDrive": []
+}
