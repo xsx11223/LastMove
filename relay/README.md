@@ -6,7 +6,21 @@ An overhead crane can carry a tonne across a busy factory floor. More of that mo
 
 Last Move makes that moment testable. It replays real crane recordings, freezes or kills the planner process on QNX 8, and shows whether the executor acted while it still could. It is an offline review and fault-injection tool for controls engineers. A virtual drive returns the position and speed it simulated. There is no equipment interface.
 
+**Where this fits.** A controls engineer reviewing a crane's motion planner before a commissioning test has recordings of what happened while planning was available. They cannot show what the machine would have done if the planner had stopped replying at a particular sample. Last Move isolates that sample, reproduces the process failure on QNX, and compares two costs: running out of stopping room, and interrupting motion unnecessarily. Cases that still fail can be exported as four-reading regression tests for the next review.
+
 [Open the offline lab](../LastMove-Relay.html) · [QNX codelab](./LAB.md) · [Quick start / 中文](./QUICKSTART.md) · [Raw QNX terminal recording](../assets/qnx-terminal.mp4) · [Serial capture](./audit.txt) · [Serial panel recording](../assets/qnx-session.mp4)
+
+## For judges: a five-minute tour
+
+| Question | Where to look |
+| --- | --- |
+| Does it really run on QNX 8.0? | Video 01:25–01:36 is a real-time terminal recording of the QNX 8.0.0 x86_64 guest booting under QEMU/KVM and running case 2698 with four separate PIDs ([raw file](../assets/qnx-terminal.mp4)). The serial capture of all trials ends with `LM_RESULT 179 of 179` ([audit.txt L618](./audit.txt#L618)). |
+| How is it built? | Native QNX IPC in [qnx.hpp](./qnx.hpp): one absolute `TimerTimeout` around the SEND and REPLY phases of `MsgSend` (L52–56), a `_NTO_CHF_FIXED_PRIORITY` planner channel (L65) and a private pulse clock (L32–50). Four processes are started in [live.cpp L18–25](./live.cpp#L18-L25). The virtual drive with its 75 ms brake latch is [plant.hpp](./plant.hpp). `python3 -B relay/verify.py` re-checks 31,303 rows, 179 trials, a separate 3-run replay and 5 negative tests without needing QNX. |
+| Is it a product or a demo? | One loop from a recording to a QNX verdict and back. Open `LastMove-Relay.html`, pick a line, compare waiting with an earlier stop, export the four readings behind the decision, replay them in your own guest ([LAB.md](./LAB.md)) and load the receipt back. An edited radius or a different file fails the match. |
+| Why does it matter? | Planners are becoming larger, harder to certify and sometimes learned. The layer underneath must decide within one 50 ms control period whether waiting still fits. Last Move lets a controls engineer test that decision against real recordings before trying it on machinery. In 58 regression windows, selected because reusing an earlier schedule had violated a space bound, guest limit excesses at a fixed boundary fell from 31 to 0 when an earlier intervention was allowed. |
+| What is new here? | The planner is treated as an untrusted QNX process that may freeze or die in the middle of a request, whether it is a search, as here, or a learned model. The executor keeps a deterministic fallback with a bounded wait. The bug that started the project, a limit that silently moved with each new sensor reading, is exactly the kind of failure the tool exposes. |
+
+![Four QNX processes: planner, executor, virtual drive and fault injector, with SCHED_FIFO priorities 10, 16, 17 and 15](../assets/architecture.png)
 
 ![Two braking decisions from the same four readings](../assets/handoff.png)
 
@@ -16,13 +30,13 @@ The fallback is only as good as the operating system underneath it. A planner th
 
 | Requirement | QNX mechanism used | Code |
 | --- | --- | --- |
-| A hung planner cannot block the executor | One absolute deadline covers both the send and the reply phase of a synchronous `MsgSend`: `TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND \| _NTO_TIMEOUT_REPLY \| TIMER_ABSTIME, …)`. A frozen planner returns `ETIMEDOUT`. A killed planner returns `ESRCH`. | [qnx.hpp L52–56](./qnx.hpp#L52-L56) |
+| A hung planner cannot block the executor | One absolute deadline covers both the send and the reply phase of a synchronous `MsgSend`: `TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND \| _NTO_TIMEOUT_REPLY \| TIMER_ABSTIME, …)`. In the archived suite, all 70 requests to a suspended planner returned `ETIMEDOUT` and all 58 requests to a killed planner returned `ESRCH`. | [qnx.hpp L52–56](./qnx.hpp#L52-L56) |
 | A crashed planner cannot take the fallback with it | Planner, executor, fault injector and virtual drive are four processes. The approved proposal lives only in the executor's address space. | [live.cpp L18–25](./live.cpp#L18-L25) |
 | A busy planner cannot borrow the executor's priority | `SCHED_FIFO` priorities: planner 10, injector 15, executor 16, drive 17. The planner's channel is created with `_NTO_CHF_FIXED_PRIORITY`, so receiving a request from the executor does not raise the planner to 16. | [qnx.hpp L65](./qnx.hpp#L65) · [L92](./qnx.hpp#L92) |
 | The control clock does not depend on the planner | An absolute `timer_create` pulse on a private channel (`_NTO_CHF_PRIVATE`) wakes the executor. `MsgReceivePulse` is itself guarded by a receive timeout. | [qnx.hpp L32–50](./qnx.hpp#L32-L50) |
 | The drive protects itself if the executor goes quiet | The virtual drive acknowledges each update with `MsgReply` and latches a brake when no update arrives within 75 ms. | [plant.hpp L37–39](./plant.hpp#L37-L39) · [L66](./plant.hpp#L66) |
 
-On a general-purpose OS this behaviour is usually assembled from separate timeouts on a socket write and read, plus scheduler settings outside the IPC path. On QNX each guarantee is a property of the message-passing call or the channel itself. The [codelab](./LAB.md) walks through one case on your own guest.
+In trial 2 the frozen planner produced return code 260 and the executor completed its decision at 35.955 ms; the blocking deadline and the moment the executor finishes are distinct. Across all 179 archived trials the longest decision took 36.341 ms, inside one 50 ms control period. These are guest measurements from one VM run. The [codelab](./LAB.md) walks through one case on your own guest.
 
 ## Try to break it
 

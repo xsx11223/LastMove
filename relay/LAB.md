@@ -2,6 +2,10 @@
 
 Learn to bound a synchronous call, deliver a clock pulse to an executor and verify a separate drive's response. Finish with a record that the browser can check against its original inputs. All runs target a disposable QEMU guest. There is no physical device path.
 
+**QNX 8.0 APIs you will use:** `ChannelCreate` (with `_NTO_CHF_FIXED_PRIORITY` and `_NTO_CHF_PRIVATE`), `MsgSend` / `MsgReceive` / `MsgReply`, `TimerTimeout` with `_NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY | TIMER_ABSTIME`, `SIGEV_PULSE_INIT` with `timer_create`, `MsgReceivePulse`, and `SCHED_FIFO` priorities.
+
+**You need:** Python 3.11+ and a Chromium browser for section 1. For sections 2 to 5, a Linux host with KVM, QEMU x86_64 and a QNX SDP 8.0 installation (free through QNX Everywhere for non-commercial use).
+
 ## 1. Inspect the evidence without installing anything
 
 Run commands from the repository root. Use Python 3.11+ and a modern Chromium browser.
