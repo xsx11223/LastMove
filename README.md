@@ -8,6 +8,8 @@ Last Move makes that moment testable. It replays real crane recordings, freezes 
 
 **Where this fits.** A controls engineer reviewing a crane's motion planner before a commissioning test has recordings of what happened while planning was available. They cannot show what the machine would have done if the planner had stopped replying at a particular sample. Last Move isolates that sample, reproduces the process failure on QNX, and compares two costs: running out of stopping room, and interrupting motion unnecessarily. Cases that still fail can be exported as four-reading regression tests for the next review.
 
+The stakes are real. The U.S. Bureau of Labor Statistics counted 297 crane-related workplace deaths from 2011 to 2017, an average of 42 a year ([BLS, 2019](https://www.bls.gov/iif/factsheets/fatal-occupational-injuries-cranes-2011-17.htm)). Learned methods are already reaching the braking path: a 2026 paper combines deep reinforcement learning (TD3) with model predictive control for the emergency braking of overhead cranes ([Actuators, 2026](https://doi.org/10.3390/act15060334)). QNX offers safety-certified products for industrial applications up to IEC 61508 SIL 3 ([QNX industrial automation](https://qnx.software/en/industries/industrial-automation)). Last Move tests what the real-time layer does when the planner above it stops answering.
+
 [Open the offline lab](LastMove-Relay.html) · [QNX codelab](relay/LAB.md) · [Quick start / 中文](relay/QUICKSTART.md) · [Raw QNX terminal recording](assets/qnx-terminal.mp4) · [Serial capture](relay/audit.txt) · [Serial panel recording](assets/qnx-session.mp4)
 
 ## For judges: a five-minute tour
